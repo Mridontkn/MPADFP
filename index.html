@@ -7,10 +7,44 @@
     <title>MPAD 1002</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
 </head>
 
 <body>  
-    <canvas id="myCanvas" width="500" height="500"></canvas>
-    <div id="player" alt="player"></div>
+    <div id="gameWrap">
+  <canvas id="myCanvas"></canvas>
+
+  <div id="dialogueOverlay" class="overlay show">
+    <div class="dialogueBox pixel">
+      <div class="dialogueHeader">
+        <span id="speakerName" class="speakerName">Survivor Log</span>
+        <span class="hint">SPACE / ENTER</span>
+      </div>
+
+      <div id="dialogueText" class="dialogueText"></div>
+
+      <div id="dialogueOptions" class="dialogueOptions"></div>
+    </div>
+  </div>
+
+  <div id="inventoryOverlay" class="overlay">
+    <div class="inventoryBox pixel">
+      <div class="inventoryHeader">
+        <span>Inventory</span>
+        <span class="hint">ESC to close</span>
+      </div>
+      <div class="inventoryContent">
+        <div id="playerInventory">
+          
+        </div>
+        <div id="chestInventory"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

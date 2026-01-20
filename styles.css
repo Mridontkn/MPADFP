@@ -20,3 +20,264 @@ canvas {
     left: 100px;
     border-radius: 5px;
 }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+#gameWrap {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 40px 20px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.25), rgba(0,0,0,0.8));
+  backdrop-filter: blur(2px);
+}
+
+.overlay.show {
+  display: flex;
+}
+
+.dialogueBox {
+  width: min(900px, 92vw);
+  border-radius: 18px;
+  color: #eaf2ee;
+  background: linear-gradient(180deg, rgba(18,20,19,0.92), rgba(10,12,11,0.92));
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow:
+    0 18px 60px rgba(0,0,0,0.65),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+
+.dialogueHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+}
+
+.speaker {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+
+
+.hint {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+/* Keep your existing body/gameWrap/canvas sizing if you already have it */
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+/* Pixel-ish fallback stack (works without external fonts) */
+:root {
+  --pixel-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+#gameWrap {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated; /* helps if you scale pixel art later */
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 32px 18px;
+  background: rgba(0,0,0,0.55);
+  z-index: 10;
+}
+
+.overlay.show {
+  display: flex;
+}
+
+/* Pixel dialogue box */
+.dialogueBox.pixel {
+  width: min(920px, 94vw);
+  color: #eaffef;
+  background: #0b0f0c;
+  font-family: var(--pixel-font);
+  text-transform: uppercase; /* optional: undertale vibes */
+  letter-spacing: 0.5px;
+
+  /* Chunky pixel border */
+  border: 4px solid #eaffef;
+  box-shadow:
+    0 0 0 4px #000,           /* outer black outline */
+    0 16px 0 rgba(0,0,0,0.6); /* drop shadow */
+
+  padding: 14px;
+}
+
+/* Make border look more "pixel-frame" */
+.dialogueHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 6px 10px;
+  border-bottom: 2px solid rgba(234,255,239,0.35);
+  margin-bottom: 10px;
+}
+
+.speakerName {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hint {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Main text */
+.dialogueText {
+  font-size: 18px;
+  line-height: 1.5;
+  padding: 6px;
+  white-space: pre-line;
+}
+
+/* Little blinking caret like RPGs */
+.dialogueText::after {
+  content: " ▮";
+  display: inline-block;
+  margin-left: 6px;
+  opacity: 1;
+  animation: blink 0.9s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.dialogueOptions {
+  display: none;
+  margin-top: 10px;
+}
+
+.dialogueOptions.show {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choiceBtn {
+  background: #eaffef;
+  color: #0b0f0c;
+  border: 2px solid #eaffef;
+  padding: 8px 16px;
+  font-family: var(--pixel-font);
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: left;
+}
+
+.choiceBtn:hover {
+  background: #d4ffdf;
+}
+
+/* Inventory */
+.inventoryBox {
+  width: min(1000px, 95vw);
+  color: #eaffef;
+  background: #0b0f0c;
+  font-family: var(--pixel-font);
+  border: 4px solid #eaffef;
+  box-shadow: 0 0 0 4px #000, 0 16px 0 rgba(0,0,0,0.6);
+  padding: 14px;
+}
+
+.inventoryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 6px 10px;
+  border-bottom: 2px solid rgba(234,255,239,0.35);
+  margin-bottom: 10px;
+}
+
+.inventoryContent {
+  display: flex;
+  gap: 20px;
+}
+
+#playerInventory, #chestInventory {
+  flex: 1;
+}
+
+#playerInventory h3, #chestInventory h3 {
+  margin-top: 0;
+  color: #eaffef;
+}
+
+.inventoryContent div div {
+  margin-bottom: 8px;
+}
+
+.inventoryContent button {
+  background: #eaffef;
+  color: #0b0f0c;
+  border: 2px solid #eaffef;
+  padding: 4px 8px;
+  font-family: var(--pixel-font);
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.inventoryContent button:hover {
+  background: #d4ffdf;
+}
