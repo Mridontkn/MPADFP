@@ -1,50 +1,35 @@
-<!DOCTYPE html> 
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MPAD 1002</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zombie Prologue → Day 1 → Day 2</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
 </head>
+<body>
+  <div id="gameWrap">
+    <canvas id="myCanvas"></canvas>
 
-<body>  
-    <div id="gameWrap">
-  <canvas id="myCanvas"></canvas>
-
-  <div id="dialogueOverlay" class="overlay show">
-    <div class="dialogueBox pixel">
-      <div class="dialogueHeader">
-        <span id="speakerName" class="speakerName">Survivor Log</span>
-        <span class="hint">SPACE / ENTER</span>
-      </div>
-
-      <div id="dialogueText" class="dialogueText"></div>
-
-      <div id="dialogueOptions" class="dialogueOptions"></div>
-    </div>
-  </div>
-
-  <div id="inventoryOverlay" class="overlay">
-    <div class="inventoryBox pixel">
-      <div class="inventoryHeader">
-        <span>Inventory</span>
-        <span class="hint">ESC to close</span>
-      </div>
-      <div class="inventoryContent">
-        <div id="playerInventory">
-          
+    <div id="dialogueOverlay" class="overlay">
+      <div class="dialogueBox">
+        <div class="dialogueHeader">
+          <span id="speakerName" class="speakerName">Alex</span>
+          <span class="hint">SPACE / ENTER</span>
         </div>
-        <div id="chestInventory"></div>
+        <div id="dialogueText" class="dialogueText"></div>
       </div>
     </div>
-  </div>
-</div>
 
+    <div id="promptOverlay" class="prompt">Press E</div>
+
+    <div id="fadeOverlay" class="fade"></div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
